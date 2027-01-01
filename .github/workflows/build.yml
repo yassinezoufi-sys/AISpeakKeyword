@@ -19,17 +19,27 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Inject Gemini API Key
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.5
+
+      - name: Organize Files & Inject Gemini Key
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          find . -name "AISpeakService.kt" -exec sed -i "s/YOUR_API_KEY_HERE/$GEMINI_KEY/g" {} +
-
-      - name: Build Debug APK
         run: |
           mkdir -p app/src/main/res/xml app/src/main/res/layout app/src/main/java/com/aispeak/keyboard
           find . -name "AndroidManifest.xml" -exec cp {} app/src/main/AndroidManifest.xml \; 2>/dev/null || true
           find . -name "method.xml" -exec cp {} app/src/main/res/xml/method.xml \; 2>/dev/null || true
           find . -name "keyboard_layout.xml" -exec cp {} app/src/main/res/layout/keyboard_layout.xml \; 2>/dev/null || true
           find . -name "AISpeakService.kt" -exec cp {} app/src/main/java/com/aispeak/keyboard/AISpeakService.kt \; 2>/dev/null || true
-          echo "Build configuration ready!"
+          sed -i "s/YOUR_API_KEY_HERE/$GEMINI_KEY/g" app/src/main/java/com/aispeak/keyboard/AISpeakService.kt
+
+      - name: Build Debug APK
+        run: gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AISpeak-Keyboard
+          path: app/build/outputs/apk/debug/app-debug.apk
