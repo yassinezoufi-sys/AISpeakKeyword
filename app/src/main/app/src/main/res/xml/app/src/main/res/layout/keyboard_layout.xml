@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#1E1E1E"
+    android:padding="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="8dp">
+
+        <Button
+            android:id="@+id/btnModeArabizi"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="38dp"
+            android:text="Arabizi"
+            android:textSize="11sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#25D366" />
+
+        <Button
+            android:id="@+id/btnModeFR"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="38dp"
+            android:text="FR"
+            android:textSize="11sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#333333"
+            android:layout_marginStart="4dp" />
+
+        <Button
+            android:id="@+id/btnModeAR"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="38dp"
+            android:text="فصحى"
+            android:textSize="11sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#333333"
+            android:layout_marginStart="4dp" />
+
+        <Button
+            android:id="@+id/btnModePro"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="38dp"
+            android:text="Pro إيميل"
+            android:textSize="10sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#333333"
+            android:layout_marginStart="4dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/btnSwitchKeyboard"
+            android:layout_width="60dp"
+            android:layout_height="match_parent"
+            android:text="⌨️"
+            android:textSize="20sp"
+            android:backgroundTint="#333333" />
+
+        <Button
+            android:id="@+id/btnSpeak"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:text="🎙️ اضغط وتحدث (AI Speak)"
+            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#0084FF" />
+
+        <Button
+            android:id="@+id/btnBackspace"
+            android:layout_width="60dp"
+            android:layout_height="match_parent"
+            android:text="⌫"
+            android:textSize="20sp"
+            android:backgroundTint="#333333" />
+    </LinearLayout>
+
+</LinearLayout>
