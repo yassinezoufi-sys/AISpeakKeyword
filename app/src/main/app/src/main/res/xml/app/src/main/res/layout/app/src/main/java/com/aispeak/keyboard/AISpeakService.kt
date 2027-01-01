@@ -174,9 +174,9 @@ private val GEMINI_API_KEY = "YOUR_API_KEY_HERE"
                 .getJSONObject(0)
                 .getString("text")
                 .trim()
-        } catch (e: Exception) {
-            e.printStackTrace()
-            ""
-        }
+} catch (e: Exception) {
+    "Error: ${e.message}"
+}
+
     }
 }
