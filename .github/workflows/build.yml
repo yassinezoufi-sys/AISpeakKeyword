@@ -24,10 +24,65 @@ jobs:
         with:
           gradle-version: 8.5
 
-      - name: Organize Files & Inject Gemini Key
+      - name: Create Gradle Files & Organize App
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          cat << 'EOF' > settings.gradle
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "AISpeak"
+          include ':app'
+          EOF
+
+          cat << 'EOF' > gradle.properties
+          android.useAndroidX=true
+          android.enableJetifier=true
+          EOF
+
+          mkdir -p app
+          cat << 'EOF' > app/build.gradle
+          plugins {
+              id 'com.android.application' version '8.2.2'
+              id 'org.jetbrains.kotlin.android' version '1.9.22'
+          }
+          android {
+              namespace 'com.aispeak.keyboard'
+              compileSdk 34
+              defaultConfig {
+                  applicationId "com.aispeak.keyboard"
+                  minSdk 24
+                  targetSdk 34
+                  versionCode 1
+                  versionName "1.0"
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = '17'
+              }
+          }
+          dependencies {
+              implementation 'androidx.core:core-ktx:1.12.0'
+              implementation 'androidx.appcompat:appcompat:1.6.1'
+              implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+          }
+          EOF
+
           mkdir -p app/src/main/res/xml app/src/main/res/layout app/src/main/java/com/aispeak/keyboard
           find . -name "AndroidManifest.xml" -exec cp {} app/src/main/AndroidManifest.xml \; 2>/dev/null || true
           find . -name "method.xml" -exec cp {} app/src/main/res/xml/method.xml \; 2>/dev/null || true
